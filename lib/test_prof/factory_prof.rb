@@ -140,23 +140,34 @@ module TestProf
 
       def track(factory, variation:)
         return yield unless running?
-        @depth += 1
-        @current_stack << factory if config.flamegraph?
-        track_count(@stats[factory])
-        track_count(@stats[factory][:variations][variation_name(variation)]) if config.include_variations?
+
+        depth = Thread.current[:_fprof_depth] = Thread.current[:_fprof_depth].to_i + 1
+        (Thread.current[:_fprof_stack] ||= []) << factory if config.flamegraph?
+
+        sync do
+          track_count(@stats[factory], depth)
+          track_count(@stats[factory][:variations][variation_name(variation)], depth) if config.include_variations?
+        end
+
         t1 = TestProf.now
         begin
           yield
         ensure
           t2 = TestProf.now
-          track_time(@stats[factory], t1, t2)
-          track_time(@stats[factory][:variations][variation_name(variation)], t1, t2) if config.include_variations?
-          @depth -= 1
-          flush_stack if @depth.zero?
+          Thread.current[:_fprof_depth] -= 1
+          sync do
+            track_time(@stats[factory], t1, t2, depth)
+            track_time(@stats[factory][:variations][variation_name(variation)], t1, t2, depth) if config.include_variations?
+            flush_stack if Thread.current[:_fprof_depth].zero?
+          end
         end
       end
 
       private
+
+      def sync(&block)
+        @lock.synchronize(&block)
+      end
 
       def variation_name(variation)
         return "-" if variation.empty?
@@ -167,8 +178,9 @@ module TestProf
       end
 
       def reset!
+        @lock = Mutex.new
         @stacks = [] if config.flamegraph?
-        @depth = 0
+        Thread.current[:_fprof_depth] = 0
         @stats = Hash.new do |h, k|
           h[k] = hash_template(k)
           h[k][:variations] = Hash.new { |hh, variation_key| hh[variation_key] = hash_template(variation_key) }
@@ -187,21 +199,22 @@ module TestProf
         }
       end
 
-      def track_count(factory)
+      def track_count(factory, depth)
         factory[:total_count] += 1
-        factory[:top_level_count] += 1 if @depth == 1
+        factory[:top_level_count] += 1 if depth == 1
       end
 
-      def track_time(factory, t1, t2)
+      def track_time(factory, t1, t2, depth)
         elapsed = t2 - t1
         factory[:total_time] += elapsed
-        factory[:top_level_time] += elapsed if @depth == 1
+        factory[:top_level_time] += elapsed if depth == 1
       end
 
       def flush_stack
         return unless config.flamegraph?
-        @stacks << @current_stack unless @current_stack.nil? || @current_stack.empty?
-        @current_stack = []
+        stack = Thread.current[:_fprof_stack]
+        @stacks << stack unless stack.nil? || stack.empty?
+        Thread.current[:_fprof_stack] = []
       end
 
       def running?
