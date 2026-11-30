@@ -49,14 +49,17 @@ describe TestProf::Vernier do
     end
 
     context "when gzip is enabled" do
-      before { described_class.config.gzip = true }
+      before do
+        described_class.config.gzip = true
+        allow(TestProf::Utils).to receive(:verify_gem_version).with("vernier", at_least: "1.0.0").and_return(true)
+      end
 
       it "streams a compressed report" do
         expect(IO).to receive(:copy_stream).and_call_original
 
         described_class.dump(collector, "stub")
 
-        expect(Zlib.gunzip(File.binread(gzip_path))).to eq(output.b)
+        expect(Zlib.gunzip(File.binread(gzip_path)).b).to eq(output.b)
         expect(File).not_to exist(path)
       end
 
@@ -87,7 +90,7 @@ describe TestProf::Vernier do
         it "keeps the .json.gz extension" do
           described_class.dump(collector, "stub")
 
-          expect(Zlib.gunzip(File.binread(suffixed_path))).to eq(output.b)
+          expect(Zlib.gunzip(File.binread(suffixed_path)).b).to eq(output.b)
         end
       end
     end
