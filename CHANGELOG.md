@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+- Make `FactoryProf` thread-safe. ([@viralpraxis][])
+
 - Fix `EventProf` crashing with `undefined method '+' for nil` when a top-level monitored event (such as `factory.create` or `sidekiq.inline`) runs on a thread or fiber other than the one that initialized the monitor.
 
 - Add Vernier report compression via `TEST_VERNIER_GZIP=1` (or `TestProf::Vernier.configure { config.gzip = true }`), producing `.json.gz` reports. Requires `vernier` >= 1.0.0. ([@vitallium][])

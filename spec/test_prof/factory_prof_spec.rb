@@ -113,6 +113,30 @@ describe TestProf::FactoryProf, :transactional do
       end
     end
 
+    context "when factories are created concurrently" do
+      it "tracks stats and stacks per thread" do
+        threads = 5.times.map do
+          Thread.new do
+            10.times do
+              described_class.track(:user, variation: "") do
+                described_class.track(:post, variation: "") { sleep 0.001 }
+              end
+            end
+          end
+        end
+        threads.each(&:join)
+
+        expect(result.stacks.size).to eq 50
+        expect(result.stacks.uniq).to eq([%i[user post]])
+        expect(without_time(result.stats)).to eq(
+          [
+            {name: :user, total_count: 50, top_level_count: 50, variations: []},
+            {name: :post, total_count: 50, top_level_count: 0, variations: []}
+          ]
+        )
+      end
+    end
+
     context "when fabrication used" do
       it "has no stacks when no data created" do
         Fabricate.build(:user)
