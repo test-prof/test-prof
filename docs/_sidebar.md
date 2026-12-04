@@ -28,5 +28,5 @@
   * [Rails Logging](/recipes/logging.md)
 
 * Misc
-  * [JSON reports](/profilers/json_format.md)
+  * [JSON reports](/profilers/json.md)
   * [RuboCop cops](/misc/rubocop.md)
