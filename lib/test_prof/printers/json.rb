@@ -4,7 +4,6 @@ require "json"
 
 require "test_prof/version"
 require "test_prof/logging"
-require "test_prof/reports"
 
 module TestProf
   module Printers
@@ -38,8 +37,6 @@ module TestProf
         File.write(outpath, JSON.generate(envelope))
 
         log :info, "Report written: profiler=#{profiler} path=#{outpath}"
-
-        TestProf::Reports.register(profiler, outpath)
 
         outpath
       end
