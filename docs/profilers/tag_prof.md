@@ -34,9 +34,7 @@ You can also dump the report as JSON:
 TAG_PROF=type TAG_PROF_FORMAT=json bundle exec rspec
 ```
 
-The report is written to `tmp/test_prof/tag-prof.json` and uses the uniform
-[JSON envelope](json_format.md) with raw numeric values. The global `TEST_PROF_FORMAT=json`
-switch works as well (unless `TAG_PROF_FORMAT` explicitly overrides it).
+The report is written to `tmp/test_prof/tag-prof.json` and uses the uniform [JSON format](json.md). The global `TEST_PROF_FORMAT=json` switch works as well (unless `TAG_PROF_FORMAT` explicitly overrides it).
 
 ## Instructions
 

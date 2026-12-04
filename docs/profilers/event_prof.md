@@ -115,19 +115,13 @@ EVENT_PROF_RANK=count EVENT_PROF='instantiation.active_record' be rspec
 
 ## Formats
 
-By default, EventProf prints results to the stdout. You can also dump them as JSON by setting
-the `EVENT_PROF_FORMAT` env variable (or `config.format`):
+By default, EventProf prints results to the stdout. You can also dump them as JSON by setting the `EVENT_PROF_FORMAT` env variable (or `config.format`):
 
 ```sh
 EVENT_PROF='sql.active_record' EVENT_PROF_FORMAT=json rspec ...
 ```
 
-The JSON artifact is written to `tmp/test_prof/event-prof.json` (the path is configurable
-via the global `output_dir` option). The report uses the uniform [JSON envelope](json_format.md)
-and raw numeric values.
-
-EventProf also emits JSON when the global `TEST_PROF_FORMAT=json` switch is set (unless
-`EVENT_PROF_FORMAT` explicitly overrides it).
+The JSON artifact is written to `tmp/test_prof/event-prof.json` (the path is configurable via the global `output_dir` option). See more about [JSON reports](json.md).
 
 For Minitest you can use the corresponding CLI option:
 

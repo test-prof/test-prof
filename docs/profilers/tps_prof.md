@@ -130,15 +130,13 @@ end
 
 ## JSON report
 
-TPSProf can save the report as JSON by setting the `TPS_PROF_FORMAT=json` environment
-variable (or the global `TEST_PROF_FORMAT=json` switch):
+TPSProf can save the report as JSON by setting the `TPS_PROF_FORMAT=json` environment variable (or the global `TEST_PROF_FORMAT=json` switch):
 
 ```sh
 TPS_PROF=1 TPS_PROF_FORMAT=json rspec ...
 ```
 
-The report is written to `tmp/test_prof/tps-prof.json` and uses the uniform
-[JSON envelope](json_format.md) with raw numeric values.
+The report is written to `tmp/test_prof/tps-prof.json` and uses the uniform [JSON format](json.md).
 
 ## Ignoring groups and examples
 

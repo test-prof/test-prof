@@ -49,15 +49,14 @@ You can also specify the number of top `let` declarations to print through `RD_P
 
 ## JSON report
 
-RSpecDissect can save the report as JSON by setting the global `TEST_PROF_FORMAT=json`
-environment variable:
+RSpecDissect can save the report as JSON by setting the global `TEST_PROF_FORMAT=json` environment variable:
 
 ```sh
 RD_PROF=1 TEST_PROF_FORMAT=json rspec ...
 ```
 
 The report is written to `tmp/test_prof/rspec-dissect.json` and uses the uniform
-[JSON envelope](json_format.md) with raw numeric values.
+[JSON format](json.md).
 
 ## Using with RSpecStamp
 
