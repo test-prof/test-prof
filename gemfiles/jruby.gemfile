@@ -9,7 +9,7 @@ gem "json", "< 3"
 gem "factory_bot"
 gem "fabrication"
 
-gem "sidekiq"
+gem "sidekiq", "~> 7.0"
 gem "timecop"
 
 gemspec path: '..'
