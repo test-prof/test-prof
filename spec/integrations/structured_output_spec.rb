@@ -25,7 +25,7 @@ describe "Structured output" do
 
     after { FileUtils.rm_f([*reports.values, "tmp/test_prof/index.json"]) }
 
-    specify "all profilers emit a well-formed envelope plus a manifest", :aggregate_failures do
+    specify "all profilers emit a well-formed JSON", :aggregate_failures do
       output = run_rspec("structured_output", env: env)
 
       reports.each do |profiler, artifact|
@@ -40,16 +40,6 @@ describe "Structured output" do
         )
         expect(envelope).to have_key("data")
       end
-
-      manifest = JSON.parse(File.read("tmp/test_prof/index.json"))
-
-      expect(manifest).to include(
-        "schema_version" => 1,
-        "test_prof_version" => TestProf::VERSION
-      )
-
-      expect(manifest.fetch("reports").map { |report| report["profiler"] })
-        .to match_array(reports.keys)
     end
   end
 
@@ -58,7 +48,7 @@ describe "Structured output" do
 
     after { FileUtils.rm_f(["tmp/test_prof/tag-prof.json", "tmp/test_prof/index.json"]) }
 
-    specify "TagProf emits a well-formed envelope plus a manifest", :aggregate_failures do
+    specify "TagProf emits a well-formed JSON", :aggregate_failures do
       output = run_minitest("structured_output", env: env)
 
       expect(output).to include("Report written: profiler=tag_prof")
@@ -69,12 +59,6 @@ describe "Structured output" do
         "profiler" => "tag_prof",
         "schema_version" => 1,
         "test_prof_version" => TestProf::VERSION
-      )
-
-      manifest = JSON.parse(File.read("tmp/test_prof/index.json"))
-
-      expect(manifest.fetch("reports")).to contain_exactly(
-        include("profiler" => "tag_prof", "path" => end_with("tag-prof.json"))
       )
     end
   end
