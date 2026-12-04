@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+## 1.7.0 (2026-12-04)
+
 - Add `TEST_PROF_OUTPUT_DIR` environment variable to configure the artifacts directory (equivalent to the `output_dir` configuration option). ([@viralpraxis][])
 
 - Add unified structured (JSON) output activated by the `TEST_PROF_FORMAT=json` environment variable. All profilers (FactoryProf, EventProf, RSpecDissect, TagProf, FactoryDoctor, MemoryProf, TPSProf) can now emit their reports as JSON documents sharing a uniform envelope (`profiler`, `schema_version`, `test_prof_version`, `data`) with raw numeric values and deterministic (timestamp-free) artifact paths. ([@viralpraxis][])
