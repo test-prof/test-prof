@@ -218,7 +218,17 @@ The report includes a breakdown by callback, showing the time and the number of 
 ```
   before_save normalize (Order) → 00:00.012 (42)
   after_save audit (Order) → 00:00.008 (42)
+  before_save proc at app/models/order.rb:12 (Order) → 00:00.004 (42)
+  before_save Stamper (Order) → 00:00.002 (42)
+  before_validate PresenceValidator(name, email) (Order) → 00:00.001 (42)
 ```
+
+The `filter` part depends on the callback type:
+
+- Method name (`Symbol` or `String`): the name itself.
+- Proc or lambda: `proc at <file>:<line>`. Paths inside the project are relative to the current directory; gem paths start with the gem name.
+- Class or module: its name.
+- Any other object: its class name. Objects with an `attributes` array (such as validators) also list the attributes.
 
 **NOTE:** only `before` and `after` callbacks are tracked; `around` callbacks are not instrumented
 

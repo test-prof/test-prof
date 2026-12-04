@@ -230,9 +230,12 @@ describe "EventProf RSpec" do
       )
 
       expect(output).to include("EventProf results for callback.run")
-      expect(output).to include("Total events: 4")
+      expect(output).to include("Total events: 10")
       expect(output).to include("before_save normalize (Record)")
       expect(output).to include("after_save audit (Record)")
+      expect(output).to include("before_save proc at event_prof_callback_run_fixture.rb:31 (Record)")
+      expect(output).to include("before_save Stamper (Record)")
+      expect(output).to include("before_save PresenceCheck(name, email) (Record)")
     end
   end
 

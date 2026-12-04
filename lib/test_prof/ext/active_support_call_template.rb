@@ -39,6 +39,41 @@ module TestProf
       def to_proc
         proc { |*args, &block| call(*args, &block) }
       end
+
+      GEM_PATH = %r{\A.*/gems/(?<gem>[^/]+?)(?:-[0-9a-f]{12}|-\d[^/]*)?/(?<rest>.+)\z}
+
+      def self.short_path(path)
+        root = "#{Dir.pwd}/"
+        return path.delete_prefix(root) if path.start_with?(root)
+
+        match = GEM_PATH.match(path)
+        match ? "#{match[:gem]}/#{match[:rest]}" : path
+      end
+
+      def filter_label
+        @filter_label ||= build_filter_label
+      end
+
+      private
+
+      def build_filter_label
+        case filter
+        when Symbol, String
+          filter.to_s
+        when Proc
+          file, line = filter.source_location
+          file ? "proc at #{self.class.short_path(file)}:#{line}" : "proc"
+        when Module
+          filter.name || filter.inspect
+        else
+          klass = filter.class.name || filter.class.inspect
+          if filter.respond_to?(:attributes) && filter.attributes.is_a?(Array)
+            "#{klass}(#{filter.attributes.join(", ")})"
+          else
+            klass
+          end
+        end
+      end
     end
   end
 end

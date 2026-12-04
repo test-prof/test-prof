@@ -7,6 +7,6 @@ TestProf::EventProf::CustomEvents.register("callback.run") do
     TestProf::Filters::CallbackInvocation,
     "callback.run",
     :call,
-    payload: ->(target, _value) { {label: "#{kind}_#{name} #{filter} (#{target.class})"} }
+    payload: ->(target, _value) { {label: "#{kind}_#{name} #{filter_label} (#{target.class})"} }
   )
 end
