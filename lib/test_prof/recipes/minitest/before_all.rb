@@ -96,7 +96,7 @@ module TestProf
         end
 
         def perform_teardown(test_object)
-          current_test_object&.instance_eval(&teardown_block) if teardown_block
+          test_object&.instance_eval(&teardown_block) if teardown_block
           parent&.perform_teardown(test_object)
         end
       end
