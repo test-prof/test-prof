@@ -11,6 +11,8 @@
 
 TestProf is a collection of different tools to analyze your test suite performance.
 
+🆕 [**TestPro**](https://test-prof.evilmartians.io/pro?utm_source=github&utm_medium=readme&utm_campaign=testpro) makes your Rails test suite twice as fast with the coding agent your team already uses: Claude Code, Codex or Cursor.
+
 Why does test suite performance matter? First of all, testing is a part of a developer's feedback loop (see [@searls](https://github.com/searls) [talk](https://vimeo.com/145917204)) and, secondly, it is a part of a deployment cycle.
 
 Simply speaking, slow tests waste your time making you less productive.
