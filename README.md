@@ -18,25 +18,19 @@ Simply speaking, slow tests waste your time making you less productive.
 
 TestProf toolbox aims to help you identify bottlenecks in your test suite. It contains:
 
-- Plug'n'Play integrations for general Ruby profilers ([`ruby-prof`](https://github.com/ruby-prof/ruby-prof), [`stackprof`](https://github.com/tmm1/stackprof))
+- Plug'n'Play integrations for general Ruby profilers ([`ruby-prof`](https://github.com/ruby-prof/ruby-prof), [`stackprof`](https://github.com/tmm1/stackprof), [`vernier`](https://github.com/jhawthorn/vernier))
 
 - Factories usage analyzers and profilers
 
 - ActiveSupport-backed profilers
 
-- RSpec and minitest [helpers](https://test-prof.evilmartians.io/#/?id=recipes) to write faster tests
+- RSpec and minitest [helpers](https://test-prof.evilmartians.io/guide/recipes/before_all) to write faster tests
 
 - RuboCop cops
 
-- etc.
+- [JSON reports](https://test-prof.evilmartians.io/guide/profilers/json) from every profiler with `TEST_PROF_FORMAT=json`
 
 📑 [Documentation](https://test-prof.evilmartians.io)
-
-<p align="center">
-  <a href="http://bit.ly/test-prof-map-v1">
-    <img src="./docs/assets/images/coggle.png" alt="TestProf map" width="738">
-  </a>
-</p>
 
 <br/>
 
