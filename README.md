@@ -39,21 +39,26 @@ TestProf toolbox aims to help you identify bottlenecks in your test suite. It co
 ## Who uses TestProf
 
 - [Discourse](https://github.com/discourse/discourse) reduced [~27% of their test suite time](https://twitter.com/samsaffron/status/1125602558024699904)
-- [Gitlab](https://gitlab.com/gitlab-org/gitlab-ce) reduced [39% of their API tests time](https://gitlab.com/gitlab-org/gitlab-ce/merge_requests/14370) and [improved factories usage](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/26810)
+- [GitLab](https://gitlab.com/gitlab-org/gitlab) reduced [39% of their API tests time](https://gitlab.com/gitlab-org/gitlab-foss/-/merge_requests/14370) and [improved factories usage](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/26810)
+- [Whop](https://evilmartians.com/chronicles/the-whop-chop-how-we-cut-a-rails-test-suite-and-ci-time-in-half) cut their test suite and CI time in half
 - [CodeTriage](https://github.com/codetriage/codetriage)
-- [Dev.to](https://github.com/thepracticaldev/dev.to)
+- [Dev.to](https://github.com/forem/forem)
 - [Open Project](https://github.com/opf/openproject)
-- [...and others](https://github.com/test-prof/test-prof/issues/73)
+- [...and others](https://github.com/test-prof/test-prof/discussions/73)
 
 ## Resources
+
+- [The Whop chop: how we cut a Rails test suite and CI time in half](https://evilmartians.com/chronicles/the-whop-chop-how-we-cut-a-rails-test-suite-and-ci-time-in-half)
 
 - [TestProf: a good doctor for slow Ruby tests](https://evilmartians.com/chronicles/testprof-a-good-doctor-for-slow-ruby-tests)
 
 - [TestProf II: Factory therapy for your Ruby tests](https://evilmartians.com/chronicles/testprof-2-factory-therapy-for-your-ruby-tests-rspec-minitest)
 
+- RailsConf, 2024, "From slow to go: Rails test profiling hands-on" workshop [[recording and materials](https://evilmartians.com/events/from-slow-to-go-rails-test-profiling-hands-on-railsconf-2024), [starter app](https://github.com/test-prof/railsconf2024-workshop)]
+
 - Paris.rb, 2018, "99 Problems of Slow Tests" talk [[video](https://www.youtube.com/watch?v=eDMZS_fkRtk), [slides](https://speakerdeck.com/palkan/paris-dot-rb-2018-99-problems-of-slow-tests)]
 
-- BalkanRuby, 2018, "Take your slow tests to the doctor" talk [[video](https://www.youtube.com/watch?v=rOcrme82vC8)], [slides](https://speakerdeck.com/palkan/balkanruby-2018-take-your-slow-tests-to-the-doctor)]
+- BalkanRuby, 2018, "Take your slow tests to the doctor" talk [[video](https://www.youtube.com/watch?v=rOcrme82vC8), [slides](https://speakerdeck.com/palkan/balkanruby-2018-take-your-slow-tests-to-the-doctor)]
 
 - RailsClub, Moscow, 2017, "Faster Tests" talk [[video](https://www.youtube.com/watch?v=8S7oHjEiVzs) (RU), [slides](https://speakerdeck.com/palkan/railsclub-moscow-2017-faster-tests)]
 
@@ -89,7 +94,7 @@ Check out our [docs][].
 
 Have an idea? [Propose](https://github.com/test-prof/test-prof/issues/new) a feature request!
 
-Already using TestProf? [Share your story!](https://github.com/test-prof/test-prof/issues/73)
+Already using TestProf? [Share your story!](https://github.com/test-prof/test-prof/discussions/73)
 
 ## License
 
