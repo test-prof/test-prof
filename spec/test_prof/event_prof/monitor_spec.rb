@@ -71,3 +71,19 @@ describe TestProf::EventProf::Monitor::TopLevelTracker do
     expect(instrumenter.events).to eq([["test.top_level", :outer]])
   end
 end
+
+describe TestProf::EventProf::Monitor do
+  it "preserves the original exception when a subscribed event has no payload" do
+    service = Class.new do
+      def call
+        raise ArgumentError, "original error"
+      end
+    end
+
+    TestProf::EventProf.monitor(service, "service.call", :call)
+
+    ActiveSupport::Notifications.subscribed(->(*) {}, "service.call") do
+      expect { service.new.call }.to raise_error(ArgumentError, "original error")
+    end
+  end
+end

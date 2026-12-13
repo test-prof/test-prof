@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+- Fix `EventProf` masking exceptions from monitored methods when an ActiveSupport subscriber is present and no payload is supplied.
+
 ## 1.7.0 (2026-12-04)
 
 - Add `TEST_PROF_OUTPUT_DIR` environment variable to configure the artifacts directory (equivalent to the `output_dir` configuration option). ([@viralpraxis][])

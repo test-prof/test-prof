@@ -32,7 +32,7 @@ module TestProf::EventProf
         end
 
         def instrument(event, payload = nil)
-          ::ActiveSupport::Notifications.instrument(event, payload) { yield }
+          ::ActiveSupport::Notifications.instrument(event, payload || {}) { yield }
         end
       end
     end
