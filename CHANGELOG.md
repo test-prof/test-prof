@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+- Fix `callback.run` EventProf event logging an error on `require "test-prof"` when ActiveSupport callbacks are not loaded. The check now only runs when `callback.run` is requested. ([@dduugg][])
+
 ## 1.7.0 (2026-12-04)
 
 - Add `TEST_PROF_OUTPUT_DIR` environment variable to configure the artifacts directory (equivalent to the `output_dir` configuration option). ([@viralpraxis][])
@@ -555,3 +557,4 @@ See [changelog](https://github.com/test-prof/test-prof/blob/v0.8.0/CHANGELOG.md)
 [@viralpraxis]: https://github.com/viralpraxis
 [@andrewfader]: https://github.com/andrewfader
 [@vitallium]: https://github.com/vitallium
+[@dduugg]: https://github.com/dduugg

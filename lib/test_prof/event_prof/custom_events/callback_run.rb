@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require "test_prof/ext/active_support_call_template"
-
 TestProf::EventProf::CustomEvents.register("callback.run") do
+  require "test_prof/ext/active_support_call_template"
+
   TestProf::EventProf.monitor(
     TestProf::Filters::CallbackInvocation,
     "callback.run",
