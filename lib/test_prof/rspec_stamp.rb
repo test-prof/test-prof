@@ -127,7 +127,7 @@ module TestProf
         parsed = Parser.parse(code)
         return false unless parsed
 
-        desc = parsed.desc_const || quote(parsed.desc || "works")
+        desc = quote_description(parsed)
 
         tags.each do |t|
           if t.is_a?(Hash)
@@ -169,6 +169,27 @@ module TestProf
       end
       # rubocop: enable Metrics/CyclomaticComplexity
       # rubocop: enable Metrics/PerceivedComplexity
+
+      def quote_description(parsed)
+        return parsed.desc_const if parsed.desc_const
+
+        desc = parsed.desc
+        source = parsed.desc_source
+        return source || "'works'" if desc.nil?
+
+        quoted = quote(desc)
+        return quoted if quoted == source
+
+        preserve_description?(desc, source, quoted) ? source : quoted
+      end
+
+      def preserve_description?(desc, source, quoted)
+        return true if quoted.start_with?('"') && desc.match?(/"|#[{@$]/)
+
+        escapes = desc.scan(/\\./)
+        return true if escapes.any? && source.start_with?("%")
+        escapes.any? { |escape| escape != "\\\\" && escape != "\\'" }
+      end
 
       def quote(str)
         return str unless str.is_a?(String)

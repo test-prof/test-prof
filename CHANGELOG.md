@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+- Fix RSpec Stamp changing example descriptions with escapes or interpolation.
+
 ## 1.7.1 (2026-12-18)
 
 - Fix Minitest `after_all` hooks being skipped.
