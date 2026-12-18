@@ -48,13 +48,23 @@ module TestProf
           return res if args_block.nil?
 
           args_block = args_block[1] if args_block.first == :arg_paren
+          return res if args_block.nil?
 
           args = args_block[1]
+          return unless args.first.is_a?(Array)
 
-          if args.first.first == :string_literal
-            res.desc = parse_literal(args.shift)
-          elsif args.first.first == :var_ref || args.first.first == :const_path_ref
+          case args.first.first
+          when :string_literal
+            _, *parts = args.shift[1]
+            res.desc = parts.map { |part| part[1] }.join if parts.all? { |part| part.first == :@tstring_content }
+            res.desc_source = string_source(code)
+            return unless res.desc_source
+          when :var_ref, :const_path_ref
             res.desc_const = parse_const(args.shift)
+          when :symbol_literal, :bare_assoc_hash
+            # The example only has metadata.
+          else
+            return
           end
 
           parse_arg(res, args.shift) until args.empty?
@@ -63,6 +73,26 @@ module TestProf
         end
 
         private
+
+        # The syntax tree omits string delimiters.
+        def string_source(code)
+          start = nil
+          depth = 0
+
+          ::Ripper.lex(code).each do |(_, column), type, token|
+            case type
+            when :on_tstring_beg
+              start ||= column
+            when :on_embexpr_beg
+              depth += 1
+            when :on_embexpr_end
+              depth -= 1
+            when :on_tstring_end
+              return code.byteslice(start...column + token.bytesize) if start && depth.zero?
+            end
+          end
+          nil
+        end
 
         def parse_arg(res, arg)
           if arg.first == :symbol_literal

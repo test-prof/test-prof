@@ -28,12 +28,19 @@ module TestProf
             case (first = args.first).type
             when :string_node
               res.desc = first.content
+              res.desc_source = first.slice
+              args[1..]
+            when :interpolated_string_node
+              return unless first.opening_loc
+              res.desc_source = first.slice
               args[1..]
             when :constant_read_node, :constant_path_node
               res.desc_const = first.full_name
               args[1..]
-            else
+            when :symbol_node, :keyword_hash_node
               args
+            else
+              return
             end
 
           rest.each do |arg|

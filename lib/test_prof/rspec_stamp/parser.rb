@@ -6,7 +6,7 @@ module TestProf
     module Parser
       # Contains the result of parsing
       class Result
-        attr_accessor :fname, :desc, :desc_const
+        attr_accessor :fname, :desc, :desc_const, :desc_source
         attr_reader :tags, :htags
 
         def add_tag(v)
