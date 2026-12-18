@@ -2,6 +2,10 @@
 
 ## master (unreleased)
 
+## 1.7.1 (2026-12-18)
+
+- Fix Minitest `after_all` hooks being skipped.
+
 - Fix `EventProf` masking exceptions from monitored methods when an ActiveSupport subscriber is present and no payload is supplied.
 
 ## 1.7.0 (2026-12-04)
