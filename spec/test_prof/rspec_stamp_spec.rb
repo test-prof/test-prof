@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "test_prof/rspec_stamp"
+require "test_prof/rspec_stamp/parser/prism"
+require "test_prof/rspec_stamp/parser/ripper"
 
 describe TestProf::RSpecStamp do
   subject { described_class }
@@ -170,6 +172,66 @@ describe TestProf::RSpecStamp do
       specify do
         is_expected.to eq 0
         expect(code.join).to eq expected
+      end
+    end
+
+    [TestProf::RSpecStamp::Parser::Prism, TestProf::RSpecStamp::Parser::Ripper].each do |parser|
+      context "with #{parser.name.split("::").last}" do
+        before do
+          allow(TestProf::RSpecStamp::Parser).to receive(:parse) { |code| parser.new.parse(code) }
+        end
+
+        [
+          %q("returns \"quoted\" value"),
+          %q("tabs\tinside"),
+          %q("newlines\ninside"),
+          %q("unicode \u00e9"),
+          "\"interpolates \#{1 + 1}\"",
+          "\"\#{\"é \#{1 + 1}\"}\"",
+          %q('uses #{not_interpolated} and it\'s fine'),
+          %q('has a \n literal and it\'s kept'),
+          %q('it\'s "quoted"'),
+          %q{%q(it\'s literal)}
+        ].each do |literal|
+          it "preserves #{literal}" do
+            line = "  it #{literal}, :log do # with comment\n"
+            code = [line]
+
+            expect(described_class.apply_tags(code, [1], tags)).to eq(0)
+            expect(code).to eq(["  it #{literal}, :log, :todo do # with comment\n"])
+          end
+        end
+
+        [
+          ['"plain"', "'plain'"],
+          [%q("says \"hi\" to O'Brien"), %q("says \"hi\" to O'Brien")],
+          [%q('single with "double" inside'), %q('single with "double" inside')],
+          [%q('has a \' in the description'), %q("has a \' in the description")],
+          ['""', "''"]
+        ].each do |literal, expected_literal|
+          it "stamps #{literal} as #{expected_literal}" do
+            code = ["it #{literal} do\n"]
+
+            expect(described_class.apply_tags(code, [1], tags)).to eq(0)
+            expect(code).to eq(["it #{expected_literal}, :todo do\n"])
+          end
+        end
+
+        it "uses the default description when there are only tags" do
+          code = [+"it :log do\n"]
+
+          expect(described_class.apply_tags(code, [1], tags)).to eq(0)
+          expect(code).to eq(["it 'works', :log, :todo do\n"])
+        end
+
+        it "reports a failure for an unsupported description" do
+          line = "it build_description(42) do\n"
+          code = [line.dup]
+
+          expect(described_class.apply_tags(code, [1], tags)).to eq(1)
+          expect(code).to eq([line])
+          expect(TestProf.config.output.string).to include("Failed to stamp: #{line}")
+        end
       end
     end
 
