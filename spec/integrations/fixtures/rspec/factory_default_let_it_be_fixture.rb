@@ -36,6 +36,22 @@ describe "Post" do
     end
   end
 
+  context "with let_it_be and a default with a trait set in an example", order: :defined do
+    let(:post) { TestProf::FactoryBot.create(:post, :with_traited_user) }
+
+    let_it_be(:user) { TestProf::FactoryBot.create_default(:user) }
+
+    it "uses the default with the trait" do
+      traited_user = TestProf::FactoryBot.create_default(:user, :traited)
+
+      expect(post.user).to eq traited_user
+    end
+
+    it "uses the default from let_it_be in the next example" do
+      expect(post.user).to eq user
+    end
+  end
+
   context "without let_it_be" do
     it "creates a new record" do
       expect { post }.to change(User, :count).by(1)

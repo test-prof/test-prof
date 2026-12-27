@@ -212,7 +212,7 @@ module TestProf
         record = store[name]
         return unless record
 
-        if traits && (trait_key = record[:traits][traits])
+        if traits && (trait_key = record[:traits][traits]) && store.key?(trait_key)
           name = trait_key
           record = store[name]
           traits = nil
@@ -334,7 +334,8 @@ module TestProf
       private
 
       def register_default_record(name, obj, **options)
-        store[name] = {object: obj, traits: {}, context: current_context, **options}
+        traits = store.dig(name, :traits) || {}
+        store[name] = {object: obj, traits: traits, context: current_context, **options}
         stats[name] ||= {hit: 0, miss: 0}
       end
 

@@ -2,6 +2,8 @@
 
 ## master (unreleased)
 
+- Fix `create_default` with traits losing or crashing on per-trait defaults when the default without traits is set again or per-trait defaults are reset. ([@vikashagarwal][])
+
 ## 1.7.1 (2026-12-18)
 
 - Fix Minitest `after_all` hooks being skipped.
@@ -561,3 +563,4 @@ See [changelog](https://github.com/test-prof/test-prof/blob/v0.8.0/CHANGELOG.md)
 [@viralpraxis]: https://github.com/viralpraxis
 [@andrewfader]: https://github.com/andrewfader
 [@vitallium]: https://github.com/vitallium
+[@vikashagarwal]: https://github.com/vikashagarwal
