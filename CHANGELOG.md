@@ -4,6 +4,8 @@
 
 - Fix `create_default` with traits losing or crashing on per-trait defaults when the default without traits is set again or per-trait defaults are reset. ([@vikashagarwal][])
 
+- Fix RSpec Stamp changing example descriptions with escapes or interpolation.
+
 ## 1.7.1 (2026-12-18)
 
 - Fix Minitest `after_all` hooks being skipped.
