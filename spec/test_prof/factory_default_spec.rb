@@ -82,6 +82,15 @@ describe TestProf::FactoryDefault, :transactional do
         expect(TestProf::FactoryBot.get_factory_default(:user, :traited)).to eq traited_user
         expect(post_traited.user).to eq traited_user
       end
+
+      it "re-uses default record for this trait when the default without traits is set again" do
+        another_user = TestProf::FactoryBot.create_default(:user)
+        post = TestProf::FactoryBot.create(:post)
+        post_traited = TestProf::FactoryBot.create(:post, :with_traited_user)
+
+        expect(post.user).to eq another_user
+        expect(post_traited.user).to eq traited_user
+      end
     end
   end
 
